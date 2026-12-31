@@ -100,12 +100,16 @@ fn main() {
 
     let settings = LocalSettings { threads: 6, test_set: None, output_directory: "checkpoints", batch_queue_size: 64 };
 
-    let data_files = collect_tdf_files_from(Path::new("/kaggle/input/datasets/taperihn00/leafselfplay212m/"));
+    let data_files = collect_tdf_files_from(Path::new("/kaggle/input/datasets/taperihn00/"));
 
     let str_vec: Vec<&str> = data_files
         .iter()
         .filter_map(|path| path.to_str()) 
         .collect();
+
+    for file in &str_vec {
+        println!("Training file at: {}", file);
+    }
 
     // loading directly from a `BulletFormat` file
     let data_loader = loader::DirectSequentialDataLoader::new(
